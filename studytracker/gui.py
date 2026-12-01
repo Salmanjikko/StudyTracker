@@ -45,7 +45,7 @@ class App:
     def show_login(self):
         self._clear()
         self.user = None
-        self.root.title("StudyTracker — Test lab 5 CD")
+        self.root.title("StudyTracker — Test CD lab5")
         self.root.geometry("360x230")
         self.root.minsize(360, 230)
         LoginFrame(self.root, self).pack(expand=True)
