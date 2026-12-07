@@ -232,7 +232,7 @@ class GradeService(_Service):
     def _check_grade(raw, report_form):
         g = (raw or "").strip().lower().replace("ё", "е")
         if report_form == REPORT_EXAM:
-            if g in ("2", "3", "4", "5"):
+            if g in ("2", "3", "4"):
                 return g
             raise GradeOutOfRangeError("Для экзамена допустима оценка от 2 до 5.", "grade")
         if g == "зачет":
