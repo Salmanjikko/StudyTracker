@@ -216,7 +216,7 @@ class GradeService(_Service):
         return self.db.conn.execute(
             "SELECT gr.id, gr.year, gr.semester, "
             "s.last_name || ' ' || s.first_name || ' ' || s.middle_name AS student, "
-            'g.name AS group_name, d.name AS discipline, gr.grade '
+            'g.name AS group_name, d.name AS discipline, gr.grade, gr.note '
             "FROM grades gr JOIN students s ON s.id = gr.student_id "
             'JOIN "groups" g ON g.id = s.group_id '
             "JOIN disciplines d ON d.id = gr.discipline_id "
@@ -275,10 +275,11 @@ class GradeService(_Service):
     def add(self, data):
         self._require(ROLE_TEACHER, "добавление оценки")
         year, semester, student_id, disc_id, grade = self._validate(data)
+        note = _text(data.get("note"), "note", "Примечание", required=False)
         with self.db.transaction() as conn:
             cur = conn.execute(
-                "INSERT INTO grades (year, semester, student_id, discipline_id, grade) "
-                "VALUES (?, ?, ?, ?, ?)", (year, semester, student_id, disc_id, grade))
+                "INSERT INTO grades (year, semester, student_id, discipline_id, grade, note) "
+                "VALUES (?, ?, ?, ?, ?, ?)", (year, semester, student_id, disc_id, grade, note))
             self.db.log_event(
                 self.user.login, "grade_add",
                 f"id={cur.lastrowid}; student_id={student_id}; discipline_id={disc_id}; "
@@ -289,10 +290,12 @@ class GradeService(_Service):
         self._require(ROLE_TEACHER, "изменение оценки")
         old = self.get(grade_id)
         year, semester, student_id, disc_id, grade = self._validate(data, grade_id)
+        note = _text(data.get("note", old["note"]), "note", "Примечание", required=False)
         with self.db.transaction() as conn:
             conn.execute(
                 "UPDATE grades SET year = ?, semester = ?, student_id = ?, discipline_id = ?, "
-                "grade = ? WHERE id = ?", (year, semester, student_id, disc_id, grade, grade_id))
+                "grade = ?, note = ? WHERE id = ?",
+                (year, semester, student_id, disc_id, grade, note, grade_id))
             self.db.log_event(
                 self.user.login, "grade_update",
                 f"id={grade_id}; student_id={student_id}; discipline_id={disc_id}; "

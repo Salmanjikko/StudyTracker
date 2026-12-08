@@ -36,7 +36,7 @@ CREATE TABLE grades (
     semester      INTEGER NOT NULL CHECK (semester BETWEEN 1 AND 12),
     student_id    INTEGER NOT NULL REFERENCES students(id),
     discipline_id INTEGER NOT NULL REFERENCES disciplines(id),
-    grade         TEXT NOT NULL CHECK (grade IN ('2', '3', '4', '5', 'зачёт', 'незачёт')),
+    grade         TEXT NOT NULL CHECK (grade IN ('2', '3', '4', '5', 'зачёт', 'незачёт')), note TEXT NOT NULL DEFAULT '',
     UNIQUE (student_id, discipline_id, semester)
 );
 CREATE INDEX idx_grades_student ON grades(student_id);
