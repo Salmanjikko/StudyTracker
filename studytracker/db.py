@@ -61,6 +61,7 @@ CREATE TABLE grades (
     UNIQUE (student_id, discipline_id, semester)
 );
 CREATE INDEX idx_grades_student ON grades(student_id);
+CREATE INDEX idx_grades_discipline ON grades(discipline_id);
 CREATE TABLE users (
     id            INTEGER PRIMARY KEY,
     login         TEXT NOT NULL UNIQUE,

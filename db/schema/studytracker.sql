@@ -59,3 +59,4 @@ CREATE TABLE event_log (
     event   TEXT NOT NULL,
     details TEXT
 );
+CREATE INDEX idx_grades_discipline ON grades(discipline_id);
