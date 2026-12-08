@@ -350,14 +350,14 @@ class CurriculumTab(DataTab):
 
 class GradesTab(DataTab):
     columns = (("year", "Год", 70), ("semester", "Семестр", 80), ("student", "Студент", 260),
-               ("group", "Группа", 90), ("discipline", "Дисциплина", 240),
-               ("grade", "Оценка", 90))
+               ("group", "Группа", 90), ("discipline", "Дисциплина", 200),
+               ("grade", "Оценка", 90), ("note", "Примечание", 170))
     editable_role = ROLE_TEACHER
 
     def fetch(self):
         rows = self.app.services.grades.list()
         return [(r["id"], (r["year"], r["semester"], r["student"].strip(), r["group_name"],
-                           r["discipline"], r["grade"])) for r in rows]
+                           r["discipline"], r["grade"], r["note"])) for r in rows]
 
     def open_form(self, item_id):
         svc = self.app.services.grades
@@ -385,6 +385,7 @@ class GradesTab(DataTab):
              "choices": [(d["name"], d["id"]) for d in disciplines]},
             {"key": "grade", "label": "Оценка (2–5, зачёт, незачёт)", "type": "combo",
              "choices": [(g, g) for g in ("2", "3", "4", "5", "зачёт", "незачёт")]},
+            {"key": "note", "label": "Примечание (необязательно)", "type": "entry"},
         ]
 
         def submit(values):

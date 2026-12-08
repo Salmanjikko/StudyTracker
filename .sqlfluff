@@ -1,0 +1,8 @@
+[sqlfluff]
+dialect = sqlite
+templater = raw
+rules = CV09
+
+[sqlfluff:rules:convention.blocked_words]
+blocked_words = load_extension
+
